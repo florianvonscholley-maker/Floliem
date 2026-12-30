@@ -10,6 +10,7 @@ Hier liegt nur das Programm. Einträge stehen auf dem Handy und in einem getrenn
 | `schlaf.js` | Schlafmodell und Vorhersage |
 | `sync.js` | Speicher auf dem Handy und Abgleich mit dem privaten Projekt |
 | `daten.js` | WHO-Wachstumskurven, Lebensmittel (BLS 4.0), Gläschen laut Etikett |
+| `rezepte.js` | Rezepte nach Alter |
 | `sw.js` | Start ohne Internet |
 | `p/` | Papierbilder |
 

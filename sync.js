@@ -1,7 +1,7 @@
 /* Speicher: zuerst auf dem Gerät, dann Abgleich mit einem privaten GitHub-Projekt.
    Jeder Eintrag trägt seine letzte Änderungszeit. Beim Zusammenführen gewinnt je Eintrag die neuere Änderung, nie eine ganze Datei. */
 const Speicher=(()=>{
-const LS='floliem2',ZK='floliem-zugang',API='https://api.github.com',EDOC=p=>p.startsWith('days/')||['app/products','app/foods','app/growth','app/milestones'].includes(p);
+const LS='floliem2',ZK='floliem-zugang',API='https://api.github.com',EDOC=p=>p.startsWith('days/')||['app/products','app/foods','app/growth','app/milestones','app/u6'].includes(p);
 const shard=p=>p.startsWith('days/')?`daten/${p.slice(5,12)}.json`:'daten/app.json';
 let Z={D:{app:{},days:{}},U:{},dirty:{},sha:{},etag:''},zu=null,subs=[],stat={art:'lokal',t:0},horch=()=>{},ver={},lauf=null,nochmal=false,uhr=0,fehl=0;
 const lies=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
