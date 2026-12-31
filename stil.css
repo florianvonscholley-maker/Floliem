@@ -139,7 +139,7 @@ dialog{--bg:light-dark(#edf4e1,#182b25);--card:light-dark(#fffefa,#29433a);backg
 .port{border-radius:26px 20px 28px 21px/20px 27px 21px 28px;box-shadow:inset 0 2px 5px light-dark(#28382040,#0008);background:var(--korn) 0 0/190px,radial-gradient(circle,color-mix(in oklab,var(--k) 16%,#fffdf5) 0 84px,color-mix(in oklab,var(--k) 30%,#fffdf5) 85px 122px,color-mix(in oklab,var(--k) 46%,#fffdf5) 123px 164px,color-mix(in oklab,var(--k) 62%,#fffdf5) 165px)}
 #start{padding-top:24px}#start .tr3{margin-bottom:178px}
 @media(prefers-contrast:more){:root{--korn:none;--mut:light-dark(#33402f,#dbe5dd)}}
-#toast{background:var(--korn) 0 0/190px light-dark(#24382e,#f3f1e6);box-shadow:var(--lay)}
+
 .hero>.row{color:var(--hi);align-items:flex-start;padding:18px 4px 0;margin-bottom:120px}.hero>.row h1{color:inherit}@media(min-width:900px){.hero>.row{margin-bottom:17vw}}
 /* Zwei Papierhasen sitzen auf der Kante der ersten Karte */
 .table{position:relative}.table::before{content:"";position:absolute;right:26px;bottom:calc(100% - 3px);width:78px;height:50px;background:url(p/hasen.webp) center bottom/contain no-repeat;pointer-events:none}
@@ -182,4 +182,23 @@ body{padding-top:env(safe-area-inset-top,0px)}body::before,body[data-tab]::befor
 /* ---------- Familienkost, U6 ---------- */
 .fz{display:flex;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.fz:first-of-type{border:0}.fz small{display:block;font-size:15px;color:var(--mut);line-height:1.35}.zw{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.zw b{display:block;font-weight:600}.zw small{color:var(--mut);font-size:14px}.zw .icb{flex:none;color:var(--feed)}
 .uf{display:flex;align-items:center;gap:12px;min-height:54px;border-top:1px solid var(--line)}.uf:first-of-type{border:0}.uf.ok span.grow{color:var(--mut);text-decoration:line-through}.uf .icb{flex:none;transform:scale(.8)}.uf .ck{width:32px;height:32px;min-height:0;min-width:0;padding:0}.uf .ck::after{content:"";position:absolute;inset:-8px}.uf .ck{position:relative}.ul{margin:0;padding-left:20px;display:grid;gap:8px}.u6t{display:flex;align-items:center;gap:10px;min-height:54px;margin-top:14px;padding:0 16px;border-radius:16px;background:var(--soft)!important}.u6t span{flex:none;font-size:17px;color:var(--ink)!important;padding:0!important}.u6t .in{min-width:0}.wer{font-size:13px;color:var(--mut)}
-#toast{box-sizing:border-box}#toast>*{min-width:0}#toast button{flex:none}
+
+/* ---------- Zahlen ---------- */
+number-flow.zl{--number-flow-mask-height:.18em;--number-flow-char-height:1em;font-variant-numeric:tabular-nums;line-height:1}h2 number-flow.zl{vertical-align:baseline}
+/* ---------- Meldungen ---------- */
+#toast{all:unset;position:fixed;inset:auto 0 calc(92px + var(--sb)) 0;margin:0 auto;width:min(calc(100vw - 32px),420px);z-index:9;overflow:visible;transition:height .4s cubic-bezier(.2,.9,.25,1);pointer-events:none}#toast[hidden]{display:none}
+.to{position:absolute;inset:auto 0 0;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 10px 8px 12px;border-radius:22px 19px 24px 18px/19px 24px 18px 22px;background:var(--korn) 0 0/190px light-dark(#24382e,#f3f1e6);color:light-dark(#fff,#14241f);box-shadow:var(--lay),0 8px 22px -6px #0006;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;transform-origin:50% 100%;transform:translateY(130%) scale(.96);opacity:0;transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .3s,translate .25s}
+.to.da{transform:translateY(var(--y,0)) scale(var(--k,1));opacity:1}.to.weg{opacity:0;pointer-events:none}.to.hin>*{opacity:0}.to>*{transition:opacity .2s}.to.zieh{transition:none}.to.aus{opacity:0;transform:translateY(30%) scale(.94)}.to.raus{opacity:0!important}
+.to i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:light-dark(#4fce7a,#1b7535);color:light-dark(#06210f,#fff)}.to.warn i{background:light-dark(#ffb340,#a05a00);color:light-dark(#2b1700,#fff)}.to.uhr i{background:light-dark(#ff9f0a,#b83c00);color:light-dark(#2b1700,#fff)}.to i svg.i{width:18px;height:18px;stroke-width:2.6}.to.lauf i{background:none;border:3px solid light-dark(#ffffff40,#00000026);border-top-color:currentColor;color:inherit;width:24px;height:24px;margin:3px;box-sizing:border-box;animation:drehen .9s linear infinite}
+#toast .to span{flex:1;min-width:0;padding:4px 0;font-size:16px;line-height:1.3;overflow-wrap:anywhere}#toast .to button{flex:none;min-height:44px;padding:0 14px;border-radius:16px;font-weight:700;color:light-dark(#ffb340,#a33500);background:light-dark(#ffffff1c,#00000010)}
+/* ---------- Fenster ziehen ---------- */
+dialog{transition:transform .24s cubic-bezier(.3,.7,.4,1)}dialog.zieh{transition:none;overflow:hidden}dialog::before{transition:width .2s}dialog.zieh::before{width:52px}
+/* ---------- Suche ---------- */
+.head .such{color:var(--feed)}.su h3{margin:18px 0 8px;font-size:17px}.su .card{padding:4px 14px}.su .fd{min-height:58px}.si{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--feed) 14%,transparent);color:var(--feed);font-style:normal}.si svg.i{width:21px;height:21px}
+/* ---------- Lichtlauf an laufenden Uhren (Vorbild: Border Beam von Magic UI) ---------- */
+.timer{position:relative}.beam{position:absolute;inset:0;border-radius:inherit;border:2.5px solid transparent;pointer-events:none;-webkit-mask:linear-gradient(#0000,#0000) padding-box,linear-gradient(#000,#000) border-box;-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#0000) padding-box intersect,linear-gradient(#000,#000) border-box}.beam::after{content:"";position:absolute;width:90px;aspect-ratio:1;background:linear-gradient(to left,var(--c),#f2c230,transparent);offset-path:rect(0 auto auto 0 round 26px);animation:beam 7s linear infinite}@keyframes beam{to{offset-distance:100%}}
+@supports not (offset-path:rect(0 auto auto 0 round 1px)){.beam{display:none}}
+/* ---------- Neue Zeilen, weiches Einblenden (Vorbild: Animated List und Blur Fade von Magic UI) ---------- */
+.item.rein{animation:rein .55s cubic-bezier(.2,.9,.25,1) both}@keyframes rein{from{opacity:0;transform:translateY(-14px) scale(.9);background:color-mix(in srgb,var(--c) 22%,transparent)}}
+#view.ent .tiles>*{animation:weich .45s ease-out both}#view.ent .tiles>:nth-child(2){animation-delay:.05s}#view.ent .tiles>:nth-child(3){animation-delay:.1s}#view.ent .tiles>:nth-child(n+4){animation-delay:.14s}@keyframes weich{from{opacity:0;filter:blur(5px);transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.beam{display:none}.to,dialog,#toast{transition:none}.item.rein,#view.ent .tiles>*{animation:none}}

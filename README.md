@@ -14,4 +14,6 @@ Hier liegt nur das Programm. Einträge stehen auf dem Handy und in einem getrenn
 | `sw.js` | Start ohne Internet |
 | `p/` | Papierbilder |
 
+Verwendet number-flow und jsPDF (beide MIT). Bedienideen nach Sonner, shadcn/ui und Magic UI, dafür eigener Code ohne React.
+
 Kein Ersatz für ärztlichen Rat.
