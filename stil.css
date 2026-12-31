@@ -217,3 +217,6 @@ dialog{transition:transform .24s cubic-bezier(.3,.7,.4,1)}dialog.zieh{transition
 
 /* Naps nach Alter */
 .nt{display:block;width:100%;height:auto;margin:10px 0 6px;overflow:visible;filter:drop-shadow(0 2px 3px light-dark(#28382030,#0007))}.nt text{font:500 13px var(--round);fill:var(--mut);text-anchor:middle}.nt text[text-anchor=start]{text-anchor:start}.nt text[text-anchor=end]{text-anchor:end}.nt~.kv b{white-space:nowrap}.nt .z{font:800 21px var(--round);fill:#fff}.nt line{stroke:light-dark(#d9600f,#ffb04a);stroke-width:2.5;stroke-dasharray:4 4}.nt .so1{fill:light-dark(#d9600f,#ffb04a)}.nt .so2{fill:#ffd766}
+
+/* Gläschen im Mahlzeiten-Fenster */
+#tkj:empty{display:none}.tkh{padding:10px 14px;border-radius:15px 18px 14px 17px;background:color-mix(in srgb,var(--diaper) 15%,transparent);font-weight:500}.tj{border-radius:18px 15px 19px 14px/15px 19px 14px 18px;transition:background-color .18s}.tj .jr{--il:78px;padding:8px 6px}.tj.on{background:light-dark(#ffe1b8,#4a5a38);margin:4px 0;padding-bottom:11px;box-shadow:var(--lay)}.tj.on .jr::before,.tj.on+.tj .jr::before,h3+.tj .jr::before{display:none}.tj .ck{position:static;flex:none}.tj .chips{padding:0 10px;gap:8px}.tj .chips button{min-height:44px}.tj .chips button[aria-pressed=false]{background-color:var(--card);color:var(--ink)}
